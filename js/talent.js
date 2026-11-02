@@ -75,7 +75,7 @@
       .from(media.querySelector('img'), { scale: 1.25, duration: 1.6, ease: 'expo.out' }, 0)
       .from(prog.querySelector('.ts-prog__no'), { opacity: 0, y: 20, duration: 0.8, ease: 'expo.out' }, 0.2)
       .from(prog.querySelector('.ts-prog__title'), { opacity: 0, x: mobile ? 0 : (rev ? 40 : -40), y: mobile ? 24 : 0, duration: 1, ease: 'expo.out' }, 0.3)
-      .from(prog.querySelector('.ts-prog__desc'), { opacity: 0, y: 24, duration: 1, ease: 'expo.out' }, 0.45)
+      .from(prog.querySelectorAll('.ts-prog__desc, .ts-field__desc, .ts-facts > div'), { opacity: 0, y: 24, duration: 1, ease: 'expo.out', stagger: 0.08 }, 0.45)
       .from(media.querySelector('figcaption'), { opacity: 0, y: -10, duration: 0.8, ease: 'expo.out' }, 0.9);
   });
 
