@@ -38,7 +38,7 @@ window.JNJ_CONFIG = {
     legalName: '제이앤제이(J&J)',
     ceo: '지석구',
     bizNo: '504-82-90499',
-    address: '경기도 화성시 정남면 세자로 30',
+    address: '서울 강남구 남부순환로 2621',
     tel: '010-4829-6521',
     fax: '', // 없으면 비워두세요 (푸터에서 숨겨집니다)
     email: 'jeinjei.kr@gmail.com',

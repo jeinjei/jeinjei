@@ -177,16 +177,20 @@
     return;
   }
 
+  // 요소별로 등장 시점·지연을 조정할 수 있음: data-anim-start="top 65%" data-anim-delay="0.3"
+  const startOf = (el) => el.dataset.animStart || 'top 85%';
+  const delayOf = (el) => parseFloat(el.dataset.animDelay || 0);
+
   // A. Fade Up
   gsap.utils.toArray('[data-anim="fade-up"]').forEach((el) => {
-    gsap.to(el, { y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+    gsap.to(el, { y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', delay: delayOf(el), scrollTrigger: { trigger: el, start: startOf(el), once: true } });
   });
 
   // C. Stagger (최대 6개까지 누적 딜레이)
   gsap.utils.toArray('[data-anim="stagger"]').forEach((group) => {
     gsap.to(group.children, {
-      y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', stagger: (i) => Math.min(i, 5) * 0.1,
-      scrollTrigger: { trigger: group, start: 'top 85%', once: true },
+      y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', stagger: (i) => Math.min(i, 5) * 0.1, delay: delayOf(group),
+      scrollTrigger: { trigger: group, start: startOf(group), once: true },
     });
   });
 
