@@ -66,7 +66,7 @@
 
   /* ---------- 데모 모드 (localStorage) ---------- */
   const demo = {
-    key: (type) => `jnj_${type}_v2`,
+    key: (type) => `jnj_${type}_v3`,
     read(type) {
       try {
         const raw = localStorage.getItem(demo.key(type));

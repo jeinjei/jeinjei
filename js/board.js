@@ -105,8 +105,9 @@
             <h2 class="detail__title">${util.esc(item.title)}</h2>
             <div class="detail__meta"><time datetime="${util.esc(item.date)}">${util.fmtDate(item.date)}</time></div>
           </header>
-          ${isNews && item.thumbnail ? `<figure class="detail__cover"><img src="${util.esc(item.thumbnail)}" alt="" /></figure>` : ''}
-          <div class="detail__body">${util.toParagraphs(item.content)}</div>
+          ${isNews && (item.images?.[0] || item.thumbnail) ? `<figure class="detail__cover"><img src="${util.esc(item.images?.[0] || item.thumbnail)}" alt="" /></figure>` : ''}
+          ${item.content ? `<div class="detail__body">${util.toParagraphs(item.content)}</div>` : ''}
+          ${isNews && item.images?.length > 1 ? `<div class="detail__photos">${item.images.slice(1).map((src) => `<figure class="detail__cover"><img src="${util.esc(src)}" alt="" loading="lazy" /></figure>`).join('')}</div>` : ''}
           <nav class="detail__nav" aria-label="이전 글 다음 글">
             ${navRow(newer, '다음 글')}
             ${navRow(older, '이전 글')}

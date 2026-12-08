@@ -726,6 +726,11 @@ h1,h2,h3,h4,h5{ color:var(--text-strong); font-weight:700; letter-spacing:-0.02e
 .detail__body{ padding:48px 0 64px; font-size:var(--fs-body-lg); line-height:1.9; color:var(--text-default); max-width:800px; }
 .detail__body p + p{ margin-top:1.2em; }
 .detail__body a{ color:var(--text-link); text-decoration:underline; text-underline-offset:3px; word-break:break-all; }
+/* 글 상세 — 대표 사진 아래로 나머지 사진을 같은 모양으로 이어서 표시 */
+.detail__photos{ padding-bottom:64px; }
+.detail__photos .detail__cover{ margin-top:24px; }
+.detail__body + .detail__photos .detail__cover:first-child{ margin-top:0; }
+.detail__cover + .detail__nav{ margin-top:64px; }
 .detail__nav{ border-top:1px solid var(--border-default); }
 .detail__nav a{ display:grid; grid-template-columns:96px 1fr; align-items:center; gap:16px; min-height:64px; padding:0 8px; border-bottom:1px solid var(--border-default); transition:background-color var(--dur-fast); }
 .detail__nav a:hover{ background:var(--bg-subtle); }
