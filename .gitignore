@@ -1,3 +1,13 @@
 .claude/
 .DS_Store
 후원 현황/
+
+# 워드프레스 작업 부산물 (백업·DB 덤프·업로드용 zip/xml·로그)
+jnj-theme_WP-tools/backup-*/
+jnj-theme_WP-tools/upload/
+jnj-theme_WP-tools/import-log.txt
+
+# 인수인계 PDF (비밀번호 포함 — 공개 저장소에 올리지 않음)
+docs/인수인계-pdf.html
+docs/*.pdf
+docs/인수인계-이미지/

@@ -1,0 +1,35 @@
+/* ==========================================================================
+   워드프레스 전용 보완 스타일 (사이트 공통 디자인은 site.css)
+   ========================================================================== */
+
+/* 동행의 기록 — 분류·페이지 버튼이 링크(<a>)로 출력되므로 site.css의 버튼 모양을 그대로 적용 */
+.filter a{ display:inline-flex; align-items:center; height:40px; padding:0 18px; border-radius:var(--radius-full); border:1px solid var(--border-default); font-size:15px; font-weight:600; color:var(--text-default); transition:background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast); }
+.filter a:hover{ border-color:var(--text-strong); }
+.filter a[aria-current="true"]{ background:var(--text-strong); border-color:var(--text-strong); color:#fff; }
+.pagination a, .pagination span{ width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-size:15px; font-weight:600; color:var(--text-default); font-variant-numeric:tabular-nums; transition:background-color var(--dur-fast), color var(--dur-fast); }
+.pagination a:hover{ background:var(--bg-muted); }
+.pagination [aria-current="page"]{ background:var(--blue-500); color:#fff; }
+.pagination span.is-disabled{ color:var(--text-disabled); }
+
+/* 글 본문 — 편집기(블록)에서 작성한 내용 */
+.detail__body > * + *{ margin-top:1.2em; }
+.detail__body h2, .detail__body h3{ margin-top:2em; line-height:1.4; color:var(--text-strong); }
+.detail__body h2{ font-size:var(--fs-h4); }
+.detail__body h3{ font-size:var(--fs-h5); }
+.detail__body ul, .detail__body ol{ padding-left:1.4em; }
+.detail__body ul{ list-style:disc; }
+.detail__body ol{ list-style:decimal; }
+.detail__body img{ border-radius:var(--radius-lg); height:auto; }
+.detail__body figure{ margin-left:0; margin-right:0; }
+.detail__body figcaption{ margin-top:8px; font-size:14px; color:var(--text-muted); text-align:center; }
+.detail__body blockquote{ padding:16px 24px; border-left:3px solid var(--blue-500); background:var(--bg-subtle); border-radius:0 var(--radius-md) var(--radius-md) 0; }
+
+/* 관리자 상단바가 있을 때 고정 헤더 위치 보정 */
+.admin-bar .header{ top:32px; }
+@media (max-width:782px){ .admin-bar .header{ top:46px; } }
+
+/* 글 안의 사진 — 대표 사진과 같은 폭 · 모서리로 이어서 표시 (정적 사이트의 글 상세와 동일) */
+.detail__body .wp-block-image{ margin:24px 0 0; border-radius:var(--radius-xl); overflow:hidden; }
+.detail__body .wp-block-image img{ display:block; width:100%; height:auto; border-radius:0; }
+.detail__body{ max-width:none; }
+.detail__body > p, .detail__body > ul, .detail__body > ol, .detail__body > h2, .detail__body > h3, .detail__body > blockquote{ max-width:800px; }

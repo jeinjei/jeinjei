@@ -1,0 +1,14 @@
+/*
+Theme Name: 제이앤제이
+Theme URI: https://ohhanil.github.io/jeinjei/
+Author: THE WEB
+Description: 제이앤제이(J&J) 공식 웹사이트 커스텀 테마. 정적 사이트(https://ohhanil.github.io/jeinjei/)와 같은 디자인·애니메이션을 사용합니다.
+Version: 1.2.3
+Requires at least: 6.0
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: jnj-theme
+*/
+
+/* 실제 디자인은 assets/css/site.css(사이트 공통)와 assets/css/wp.css(워드프레스 전용)에 있습니다. */
