@@ -22,7 +22,6 @@ get_header();
             <header class="detail__head">
               <span class="chip"><?php echo esc_html( jnj_post_category() ); ?></span>
               <h2 class="detail__title"><?php the_title(); ?></h2>
-              <div class="detail__meta"><time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( jnj_date() ); ?></time></div>
             </header>
             <?php if ( has_post_thumbnail() ) : ?>
               <figure class="detail__cover"><?php the_post_thumbnail( 'full', array( 'alt' => '' ) ); ?></figure>

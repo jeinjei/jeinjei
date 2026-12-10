@@ -37,7 +37,6 @@
       <div class="n-card__body">
         <span class="chip">${util.esc(n.category || '소식')}</span>
         <h2 class="n-card__title">${util.esc(n.title)}</h2>
-        <time class="n-card__date" datetime="${util.esc(n.date)}">${util.fmtDate(n.date)}</time>
       </div>
     </a>`;
 
@@ -103,7 +102,6 @@
           <header class="detail__head">
             ${isNews ? `<span class="chip">${util.esc(item.category || '소식')}</span>` : item.pinned ? '<span class="pin-badge" style="margin-bottom:16px">공지</span>' : ''}
             <h2 class="detail__title">${util.esc(item.title)}</h2>
-            <div class="detail__meta"><time datetime="${util.esc(item.date)}">${util.fmtDate(item.date)}</time></div>
           </header>
           ${isNews && (item.images?.[0] || item.thumbnail) ? `<figure class="detail__cover"><img src="${util.esc(item.images?.[0] || item.thumbnail)}" alt="" /></figure>` : ''}
           ${item.content ? `<div class="detail__body">${util.toParagraphs(item.content)}</div>` : ''}

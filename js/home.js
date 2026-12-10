@@ -38,14 +38,12 @@
         <div>
           <span class="chip">${util.esc(n.category)}</span>
           <h3 class="n-card__title">${util.esc(n.title)}</h3>
-          <time class="n-card__date" datetime="${util.esc(n.date)}">${util.fmtDate(n.date)}</time>
         </div>
       </a>`).join('') : '<p class="empty">등록된 소식이 없습니다.</p>';
 
     noticeEl.innerHTML = notices.length ? notices.map((t) => `
       <a href="news.html?id=${encodeURIComponent(t.id)}">
         <span class="t"><span>${util.esc(t.title)}</span>${util.isNew(t.date) ? '<i class="new-badge" aria-label="새 글">N</i>' : ''}</span>
-        <span class="d">${util.fmtDate(t.date)}</span>
       </a>`).join('') : '<p class="empty">등록된 공지사항이 없습니다.</p>';
   } catch (e) {
     console.error(e);

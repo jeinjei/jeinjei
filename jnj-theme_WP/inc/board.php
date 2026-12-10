@@ -53,7 +53,6 @@ function jnj_news_card( $post ) {
 		<div class="n-card__body">
 			<span class="chip"><?php echo esc_html( jnj_post_category( $post ) ); ?></span>
 			<h2 class="n-card__title"><?php echo esc_html( get_the_title( $post ) ); ?></h2>
-			<time class="n-card__date" datetime="<?php echo esc_attr( get_the_date( 'Y-m-d', $post ) ); ?>"><?php echo esc_html( jnj_date( $post ) ); ?></time>
 		</div>
 	</a>
 	<?php
@@ -75,7 +74,6 @@ function jnj_home_news() {
 			<div>
 				<span class="chip"><?php echo esc_html( jnj_post_category( $post ) ); ?></span>
 				<h3 class="n-card__title"><?php echo esc_html( get_the_title( $post ) ); ?></h3>
-				<time class="n-card__date" datetime="<?php echo esc_attr( get_the_date( 'Y-m-d', $post ) ); ?>"><?php echo esc_html( jnj_date( $post ) ); ?></time>
 			</div>
 		</a>
 		<?php
@@ -96,7 +94,6 @@ function jnj_home_notice() {
 		?>
 		<a href="<?php echo esc_url( get_permalink( $post ) ); ?>">
 			<span class="t"><span><?php echo esc_html( get_the_title( $post ) ); ?></span><?php echo jnj_is_new( $post ) ? '<i class="new-badge" aria-label="새 글">N</i>' : ''; ?></span>
-			<span class="d"><?php echo esc_html( jnj_date( $post ) ); ?></span>
 		</a>
 		<?php
 	}
