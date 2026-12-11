@@ -100,9 +100,72 @@ function jnj_import_fix_run() {
 				$log[] = "대표 이미지 연결: {$iid}";
 			}
 		}
+
+		// 4) 본문 사진 주소 고치기
+		jnj_fix_body_images( $p->ID, $iid, $log );
 	}
 	$log[] = '가져온 소식: ' . count( $keep ) . '건';
 	return $log;
+}
+
+/** 주소가 깨진 본문 사진인지 (가져오기 때 주소가 여러 번 이어 붙은 경우 등) */
+function jnj_is_broken_img_src( $src ) {
+	return substr_count( $src, 'wp-content/uploads/' ) > 1
+		|| false !== strpos( $src, 'images/news/' )
+		|| false !== strpos( $src, 'mycafe24.com' );
+}
+
+/**
+ * 가져온 소식의 본문 사진은 원본의 2번째 사진부터 순서대로 들어 있습니다.
+ * k번째 본문 사진 = 첨부 이름 nXXX-(k+1). 첨부가 없으면 정적 사이트 원본에서 다시 내려받습니다.
+ */
+function jnj_fix_body_images( $pid, $iid, &$log ) {
+	global $wpdb;
+	$p = get_post( $pid );
+	if ( ! $p || ! preg_match( '/^n\d{3}$/', (string) $iid ) || false === strpos( $p->post_content, '<img' ) ) {
+		return;
+	}
+	$pos     = 0;
+	$fixed   = 0;
+	$missing = array();
+	$content = preg_replace_callback(
+		'/<img([^>]*?)\ssrc="([^"]*)"/',
+		function ( $m ) use ( $pid, $iid, &$pos, &$fixed, &$missing, $wpdb ) {
+			$pos++;
+			if ( ! jnj_is_broken_img_src( $m[2] ) ) {
+				return $m[0];
+			}
+			$name = sprintf( '%s-%02d', $iid, $pos + 1 );
+			$aid  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_title = %s ORDER BY ID ASC LIMIT 1", $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			if ( ! $aid ) {
+				require_once ABSPATH . 'wp-admin/includes/media.php';
+				require_once ABSPATH . 'wp-admin/includes/file.php';
+				require_once ABSPATH . 'wp-admin/includes/image.php';
+				$src = sprintf( 'https://ohhanil.github.io/jeinjei/images/news/%s/%02d.jpg', $iid, $pos + 1 );
+				$aid = media_sideload_image( $src, $pid, $name, 'id' );
+				if ( is_wp_error( $aid ) ) {
+					$missing[] = $name;
+					return $m[0];
+				}
+				wp_update_post( array( 'ID' => $aid, 'post_title' => $name ) );
+			}
+			$url = wp_get_attachment_url( $aid );
+			if ( ! $url ) {
+				$missing[] = $name;
+				return $m[0];
+			}
+			$fixed++;
+			return '<img' . $m[1] . ' src="' . esc_url( $url ) . '"';
+		},
+		$p->post_content
+	);
+	if ( $fixed && $content !== $p->post_content ) {
+		wp_update_post( wp_slash( array( 'ID' => $pid, 'post_content' => $content ) ) );
+		$log[] = "본문 사진 주소 고침: {$iid} ({$fixed}장)";
+	}
+	if ( $missing ) {
+		$log[] = "본문 사진을 찾지 못함: {$iid} (" . implode( ', ', $missing ) . ')';
+	}
 }
 
 function jnj_import_fix_page() {
@@ -114,7 +177,7 @@ function jnj_import_fix_page() {
 		$log = jnj_import_fix_run();
 	}
 	echo '<div class="wrap"><h1>소식 가져오기 정리</h1>';
-	echo '<p>가져온 소식 글의 따옴표 앞 역슬래시(\\)를 지우고, 두 번 들어온 글은 휴지통으로 옮기고, 빠진 대표 이미지를 연결합니다. 여러 번 눌러도 안전합니다.</p>';
+	echo '<p>가져온 소식 글의 따옴표 앞 역슬래시(\\)를 지우고, 두 번 들어온 글은 휴지통으로 옮기고, 빠진 대표 이미지를 연결하고, 주소가 깨진 본문 사진을 고칩니다. 여러 번 눌러도 안전합니다.</p>';
 	echo '<form method="post">';
 	wp_nonce_field( 'jnj_import_fix' );
 	echo '<p><button class="button button-primary" name="jnj_fix" value="1">정리 실행</button></p></form>';
