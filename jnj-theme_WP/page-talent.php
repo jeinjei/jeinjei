@@ -70,8 +70,8 @@ get_header();
         <div class="sec-head" data-anim="fade-up">
           <span class="overline">First Partnership</span>
           <h2 class="sec-title" id="ts-partner-title" style="margin-top:12px">첫 번째 협력 모델</h2>
-          <p class="ts-partner"><strong>베아오페라음악예술원</strong><span class="badge badge--blue">협력 협의 중</span></p>
-          <p class="sec-desc">J&amp;J가 문화예술을 접할 기회가 상대적으로 적은 사람들을 연결하고, 음악원의 전문 성악가들이 재능을 나누는 구조입니다.</p>
+          <p class="ts-partner"><strong>베아오페라음악예술원</strong></p>
+          <p class="sec-desc">J&amp;J가 문화예술을 접할 기회가 상대적으로 적은 사람들을 연결하고, <br />음악원의 전문 성악가들이 재능을 나누는 구조입니다.</p>
         </div>
         <div class="ts-prog-list">
           <article class="ts-prog">
