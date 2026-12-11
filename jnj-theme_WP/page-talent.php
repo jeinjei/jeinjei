@@ -71,7 +71,7 @@ get_header();
           <span class="overline">First Partnership</span>
           <h2 class="sec-title" id="ts-partner-title" style="margin-top:12px">첫 번째 협력 모델</h2>
           <p class="ts-partner"><strong>베아오페라음악예술원</strong></p>
-          <p class="sec-desc">J&amp;J가 문화예술을 접할 기회가 상대적으로 적은 사람들을 연결하고, <br />음악원의 전문 성악가들이 재능을 나누는 구조입니다.</p>
+          <p class="sec-desc">J&amp;J가 문화예술을 접할 기회가 상대적으로 적은 사람들을 연결하고, <br />음악원의 전문 성악가들이 재능을 <span class="ts-partner-ending">나누는 구조입니다.</span></p>
         </div>
         <div class="ts-prog-list">
           <article class="ts-prog">
@@ -157,7 +157,7 @@ get_header();
           </div>
           <ol class="ts-chain" data-anim="stagger">
             <li><span class="ts-chain__icon" aria-hidden="true"><svg><use href="#i-church"/></svg></span><strong>고려인 교회 · 목회자</strong><p>의료물품 및 진료 연계 필요 확인</p></li>
-            <li class="ts-chain__jnj"><span class="ts-chain__icon" aria-hidden="true"><svg><use href="#i-link"/></svg></span><strong>J&amp;J</strong><p>필요사항 접수 · 의료선교팀 연결 · 진행 확인</p></li>
+            <li class="ts-chain__jnj"><span class="ts-chain__icon" aria-hidden="true"><svg><use href="#i-link"/></svg></span><strong>J&amp;J</strong><p>필요 사항 접수 · 의료선교팀 연결 · 진행 확인</p></li>
             <li><span class="ts-chain__icon" aria-hidden="true"><svg><use href="#i-stethoscope"/></svg></span><strong>부천온누리교회 의료선교팀</strong><p>지원 가능 여부 검토 · 의료물품 지원 · 적절한 진료 연계</p></li>
           </ol>
           <ul class="ts-rules" data-anim="stagger">

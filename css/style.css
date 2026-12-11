@@ -1047,6 +1047,7 @@ main section[id]{ scroll-margin-top:160px; }
 .ts-programs .container{ position:relative; }
 .ts-partner{ margin-top:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:var(--fs-h4); color:var(--blue-600); }
 .ts-partner strong{ font-weight:700; }
+.ts-partner-ending{ white-space:nowrap; }
 .ts-prog-list{ display:grid; gap:96px; }
 .ts-prog{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
 .ts-prog--rev .ts-prog__text{ order:2; }
@@ -1097,6 +1098,9 @@ main section[id]{ scroll-margin-top:160px; }
 /* 건강동행 · 생태동행 */
 .ts-field__sub{ display:block; margin-top:10px; font-size:var(--fs-h4); font-weight:600; color:var(--text-muted); letter-spacing:-0.01em; }
 .ts-field__main{ margin-top:56px; }
+@media (max-width:767px){
+  .ts-field[aria-labelledby="ts-health-title"] .ts-field__main > .ts-prog__text{ overflow-x:clip; }
+}
 .ts-field .ts-prog__no{ display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:var(--radius-full); background:var(--blue-50); font-family:inherit; font-size:15px; font-weight:700; color:var(--blue-600); }
 .ts-field .ts-prog__no svg{ width:18px; height:18px; }
 .ts-field--eco .ts-prog__no{ background:#EBFBEE; color:#2B8A3E; }
